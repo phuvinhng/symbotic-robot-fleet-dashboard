@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { ConfigProvider } from 'antd'
 import AntdRegistry from './lib/AntdRegistry'
+import AntdProviders from './lib/AntdProviders'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -20,16 +20,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <AntdRegistry>
-          <ConfigProvider
-            theme={{
-              token: {
-                colorPrimary: '#1890ff',
-                borderRadius: 6,
-              },
-            }}
-          >
-            {children}
-          </ConfigProvider>
+          <AntdProviders>{children}</AntdProviders>
         </AntdRegistry>
       </body>
     </html>
