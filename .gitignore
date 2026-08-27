@@ -96,10 +96,6 @@ external/
 # Git worktrees (local development only)
 worktrees/
 
-# Frontend
-frontend/.agents/
-frontend/skills-lock.json
-
 # Documentation
 *.md
 !plans/**/*.md
