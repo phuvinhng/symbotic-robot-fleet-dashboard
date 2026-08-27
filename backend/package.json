@@ -3,19 +3,23 @@
   "version": "1.0.0",
   "description": "Robot Fleet Management Backend with uWebSockets.js",
   "main": "app.js",
+  "engines": {
+    "node": ">=20 <21"
+  },
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
     "simulator": "node simulator/robot-simulator.js",
-    "cluster": "node cluster.js"
+    "cluster": "node cluster.js",
+    "test": "node --test tests/telemetry/*.test.js"
   },
   "dependencies": {
-    "uWebSockets.js": "uNetworking/uWebSockets.js#v20.33.0",
-    "mongodb": "^6.0.0",
-    "mongoose": "^8.14.2",
-    "express": "^4.18.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "mongodb": "^6.0.0",
+    "mongoose": "^8.14.2",
+    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.33.0",
     "ws": "^8.14.2"
   },
   "devDependencies": {
