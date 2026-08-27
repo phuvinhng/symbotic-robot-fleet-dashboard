@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { Card, Col, Progress, Row, Typography } from 'antd'
 import {
   ThunderboltOutlined,
@@ -25,9 +26,11 @@ export function RobotCard({ robot }: RobotCardProps) {
   const hasTelemetry = !Number.isNaN(robot.batteryPercentage)
 
   return (
-    <Card
-      className="robot-card"
-      title={
+    <Link href={`/robots/${robot.robotId}`} style={{ color: 'inherit', display: 'block' }}>
+      <Card
+        className="robot-card"
+        hoverable
+        title={
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Title level={5} style={{ margin: 0 }}>
             Robot {robot.robotId}
@@ -91,5 +94,6 @@ export function RobotCard({ robot }: RobotCardProps) {
         </Col>
       </Row>
     </Card>
+    </Link>
   )
 }

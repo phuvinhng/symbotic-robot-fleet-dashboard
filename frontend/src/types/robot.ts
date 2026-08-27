@@ -47,3 +47,22 @@ export interface RobotMetrics {
   lastSeen: string
   totalDataPoints: number
 }
+
+export interface TelemetryPoint {
+  _id?: string
+  robotId: string
+  batteryPercentage: number
+  wifiSignalStrength: number
+  isCharging: boolean
+  temperature: number
+  memoryUsage: number
+  timestamp: string
+}
+
+export interface HistoryResponse {
+  robotId: string
+  hours: number
+  from: string
+  to: string
+  points: TelemetryPoint[]
+}
