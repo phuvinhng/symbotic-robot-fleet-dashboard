@@ -3,6 +3,7 @@
 import { Badge, Button, Layout, Space, Typography } from 'antd'
 import { ReloadOutlined } from '@ant-design/icons'
 import { useRobotSocket } from '@/hooks/useRobotSocket'
+import { useRobotAlerts } from '@/hooks/useRobotAlerts'
 import { RobotList } from '@/components/RobotList'
 
 const { Header, Content } = Layout
@@ -10,6 +11,7 @@ const { Title, Text } = Typography
 
 export default function Dashboard() {
   const { robots, isConnected, reconnect } = useRobotSocket()
+  useRobotAlerts(robots)
 
   const robotCount = Object.keys(robots).length
 
