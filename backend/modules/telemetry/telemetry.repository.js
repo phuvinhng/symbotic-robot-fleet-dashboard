@@ -10,8 +10,18 @@ class TelemetryRepository {
     }
   }
 
-  // Stub for Q3 — do not implement query logic yet
-  // async findHistory(robotId, from, to) { ... }
+  async findHistory(robotId, from, to) {
+    try {
+      return await TelemetryModel.find({
+        robotId,
+        timestamp: { $gte: from, $lte: to },
+      })
+        .sort({ timestamp: 1 })
+        .lean();
+    } catch (error) {
+      throw new PersistenceError('Failed to query telemetry history', error);
+    }
+  }
 }
 
 module.exports = TelemetryRepository;

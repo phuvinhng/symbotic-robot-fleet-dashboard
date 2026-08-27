@@ -1,6 +1,7 @@
 const { App } = require('uWebSockets.js');
 const logger = require('../shared/logger');
 const { createRobotSocketHandlers } = require('./robot-socket');
+const { registerHistoryRoute } = require('../http/history-handler');
 
 /**
  * Create and configure the uWebSockets.js App with telemetry pipeline.
@@ -62,12 +63,14 @@ function createApp(options = {}) {
     },
   };
 
-  return App({
+  const app = App({
     maxCompressedSize: 64 * 1024,
     maxBackpressure: 64 * 1024,
   })
     .ws('/robots', robotHandlers)
     .ws('/dashboard', dashboardHandlers);
+
+  return registerHistoryRoute(app, telemetryController, injectedLogger);
 }
 
 module.exports = { createApp };
