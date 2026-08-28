@@ -11,7 +11,7 @@
     "dev": "nodemon app.js",
     "simulator": "node simulator/robot-simulator.js",
     "cluster": "node cluster.js",
-    "test": "node --test tests/telemetry/*.test.js"
+    "test": "node --test tests/telemetry/*.test.js tests/logs/*.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
