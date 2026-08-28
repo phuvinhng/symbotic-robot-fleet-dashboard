@@ -104,3 +104,4 @@ plans/
 *.md
 !README.md
 *.pdf
+.cursor/
