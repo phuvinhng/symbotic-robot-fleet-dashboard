@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react'
 import { useWebSocket } from '@/hooks/useWebSocket'
 import { parseWebSocketMessage } from '@/services/robot-socket.service'
+import { trackEventThrottled } from '@/logging/log.service'
 import type { Robot } from '@/types/robot'
 
 const WS_URL = process.env.WEBSOCKET_URL || 'ws://localhost:8080/dashboard'
@@ -43,6 +44,10 @@ export function useRobotSocket() {
             lastSeen: nowIso,
           },
         }))
+        trackEventThrottled('websocket_dashboard_update', {
+          robotId,
+          metadata: { type: 'robot_update' },
+        })
         break
       }
       case 'robot_connected': {

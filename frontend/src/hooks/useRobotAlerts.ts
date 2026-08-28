@@ -7,6 +7,7 @@ import {
   evaluateBatteryAlerts,
   type RobotAlertState,
 } from '@/lib/evaluate-battery-alerts'
+import { trackEvent } from '@/logging/log.service'
 
 export function useRobotAlerts(robots: Record<string, Robot>) {
   const { notification } = App.useApp()
@@ -33,6 +34,10 @@ export function useRobotAlerts(robots: Record<string, Robot>) {
 
       for (const event of events) {
         if (event.type === 'low_battery') {
+          trackEvent('alert_displayed', {
+            robotId: event.robotId,
+            metadata: { level: 'warning', type: event.type },
+          })
           notification.warning({
             key: `low-${event.robotId}`,
             message: 'Low Battery',
@@ -41,6 +46,10 @@ export function useRobotAlerts(robots: Record<string, Robot>) {
             duration: 6,
           })
         } else if (event.type === 'critical_battery') {
+          trackEvent('alert_displayed', {
+            robotId: event.robotId,
+            metadata: { level: 'critical', type: event.type },
+          })
           notification.error({
             key: `crit-${event.robotId}`,
             message: 'Critical Battery',

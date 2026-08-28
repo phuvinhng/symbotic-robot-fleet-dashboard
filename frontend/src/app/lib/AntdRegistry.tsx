@@ -1,9 +1,7 @@
 'use client'
 
-import React from 'react'
+import { AntdRegistry as AntdNextRegistry } from '@ant-design/nextjs-registry'
 
-const AntdRegistry = ({ children }: { children: React.ReactNode }) => {
-  return <div className="antd-registry">{children}</div>
+export default function AntdRegistry({ children }: { children: React.ReactNode }) {
+  return <AntdNextRegistry>{children}</AntdNextRegistry>
 }
-
-export default AntdRegistry

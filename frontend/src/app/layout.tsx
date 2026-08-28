@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import AntdRegistry from './lib/AntdRegistry'
 import AntdProviders from './lib/AntdProviders'
+import { LoggingProvider } from '@/components/LoggingProvider'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -20,7 +21,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <AntdRegistry>
-          <AntdProviders>{children}</AntdProviders>
+          <AntdProviders>
+            <LoggingProvider>{children}</LoggingProvider>
+          </AntdProviders>
         </AntdRegistry>
       </body>
     </html>

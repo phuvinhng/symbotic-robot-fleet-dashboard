@@ -1,10 +1,12 @@
 'use client'
 
-import { Badge, Button, Layout, Space, Typography } from 'antd'
-import { ReloadOutlined } from '@ant-design/icons'
+import { useState } from 'react'
+import { Badge, Button, Input, Layout, Space, Typography } from 'antd'
+import { ReloadOutlined, SearchOutlined } from '@ant-design/icons'
 import { useRobotSocket } from '@/hooks/useRobotSocket'
 import { useRobotAlerts } from '@/hooks/useRobotAlerts'
 import { RobotList } from '@/components/RobotList'
+import { trackEvent } from '@/logging/log.service'
 
 const { Header, Content } = Layout
 const { Title, Text } = Typography
@@ -12,8 +14,16 @@ const { Title, Text } = Typography
 export default function Dashboard() {
   const { robots, isConnected, reconnect } = useRobotSocket()
   useRobotAlerts(robots)
+  const [searchQuery, setSearchQuery] = useState('')
 
   const robotCount = Object.keys(robots).length
+
+  function handleSearchChange(value: string) {
+    setSearchQuery(value)
+    trackEvent('input_change', {
+      metadata: { field: 'robot_search', queryLength: value.length },
+    })
+  }
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -44,7 +54,10 @@ export default function Dashboard() {
             <Button
               size="small"
               icon={<ReloadOutlined />}
-              onClick={reconnect}
+              onClick={() => {
+                trackEvent('reconnect_click')
+                reconnect()
+              }}
             >
               Reconnect
             </Button>
@@ -53,7 +66,16 @@ export default function Dashboard() {
       </Header>
 
       <Content style={{ padding: '24px', background: '#f5f5f5' }}>
-        <RobotList robots={robots} />
+        <Input
+          allowClear
+          placeholder="Search robots by ID"
+          prefix={<SearchOutlined />}
+          value={searchQuery}
+          onChange={(e) => handleSearchChange(e.target.value)}
+          style={{ maxWidth: 360, marginBottom: 16 }}
+          aria-label="Search robots by ID"
+        />
+        <RobotList robots={robots} searchQuery={searchQuery} />
       </Content>
     </Layout>
   )

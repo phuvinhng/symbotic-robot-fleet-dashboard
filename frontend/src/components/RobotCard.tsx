@@ -10,6 +10,7 @@ import {
 } from '@ant-design/icons'
 import type { Robot } from '@/types/robot'
 import { RobotStatus } from '@/components/RobotStatus'
+import { trackEvent } from '@/logging/log.service'
 
 const { Text, Title } = Typography
 
@@ -26,7 +27,11 @@ export function RobotCard({ robot }: RobotCardProps) {
   const hasTelemetry = !Number.isNaN(robot.batteryPercentage)
 
   return (
-    <Link href={`/robots/${robot.robotId}`} style={{ color: 'inherit', display: 'block' }}>
+    <Link
+      href={`/robots/${robot.robotId}`}
+      style={{ color: 'inherit', display: 'block' }}
+      onClick={() => trackEvent('robot_row_click', { robotId: robot.robotId })}
+    >
       <Card
         className="robot-card"
         hoverable

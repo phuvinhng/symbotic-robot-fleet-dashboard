@@ -1,11 +1,12 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useParams } from 'next/navigation'
 import { Alert, Col, Layout, Result, Row, Spin } from 'antd'
 import { MetricChart } from '@/components/MetricChart'
 import { RobotDetailHeader } from '@/components/RobotDetailHeader'
 import { useRobotDetailHistory } from '@/hooks/useRobotDetailHistory'
+import { trackEvent } from '@/logging/log.service'
 
 const { Content } = Layout
 const HISTORY_HOURS = 6
@@ -24,6 +25,12 @@ export default function RobotDetailPage() {
     robotId ?? '',
     HISTORY_HOURS
   )
+
+  useEffect(() => {
+    if (robotId) {
+      trackEvent('robot_detail_open', { robotId })
+    }
+  }, [robotId])
 
   if (!robotId) {
     return (

@@ -5,6 +5,7 @@ import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Badge, Button, Space, Typography } from 'antd'
 import { RobotStatus } from '@/components/RobotStatus'
 import type { Robot } from '@/types/robot'
+import { trackEvent } from '@/logging/log.service'
 
 const { Title, Text } = Typography
 
@@ -33,7 +34,7 @@ export function RobotDetailHeader({
       }}
     >
       <Space direction="vertical" size={4}>
-        <Link href="/">
+        <Link href="/" onClick={() => trackEvent('back_to_dashboard', { robotId })}>
           <Button type="link" icon={<ArrowLeftOutlined />} style={{ paddingLeft: 0 }}>
             Back to dashboard
           </Button>

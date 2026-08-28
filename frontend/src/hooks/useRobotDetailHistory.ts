@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRobotHistory } from '@/hooks/useRobotHistory'
 import { useRobotSocket } from '@/hooks/useRobotSocket'
 import { mergeTelemetryHistory } from '@/lib/telemetry-history'
+import { trackEventThrottled } from '@/logging/log.service'
 import type { Robot, TelemetryPoint } from '@/types/robot'
 
 function robotToTelemetryPoint(robot: Robot): TelemetryPoint {
@@ -44,6 +45,7 @@ export function useRobotDetailHistory(robotId: string, hours = 6) {
       const base = seededRef.current ? prev : historyPoints
       return mergeTelemetryHistory(base, incoming, { robotId, hours })
     })
+    trackEventThrottled('websocket_detail_update', { robotId })
   }, [liveRobot?.timestamp, robotId, hours, historyPoints, liveRobot])
 
   return {
