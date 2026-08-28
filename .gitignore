@@ -96,9 +96,11 @@ external/
 # Git worktrees (local development only)
 worktrees/
 
+# Local docs and plans (keep locally, do not push to GitHub)
+docs/
+plans/
+
 # Documentation
 *.md
 !README.md
-!docs/**/*.md
-!plans/**/*.md
 *.pdf
