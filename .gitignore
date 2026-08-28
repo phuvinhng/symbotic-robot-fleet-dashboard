@@ -98,5 +98,7 @@ worktrees/
 
 # Documentation
 *.md
+!README.md
+!docs/**/*.md
 !plans/**/*.md
 *.pdf
